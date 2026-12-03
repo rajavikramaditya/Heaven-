@@ -1,128 +1,250 @@
-"""Generates index.html (illustrations are inline SVG, brand-book style). Run: python3 build.py"""
-mark = '<svg viewBox="0 0 100 120" aria-hidden="true"><path fill="currentColor" d="M0 0h22v120H0zM78 0h22v120H78zM22 47h46v20H22z"/></svg>'
-S = 'preserveAspectRatio="xMidYMax slice"'
-FLOOR = '<rect y="400" width="400" height="100" fill="#C4B29B"/>'
-BG = '<rect width="400" height="500" fill="#EDE8DC"/>'
+"""Static site generator for HEAVEN. Run: python3 build.py  -> writes *.html at repo root.
+Photos and videos are served from the Pexels CDN (free licence; replace with the client's own photography later)."""
+
+MARK = '<svg viewBox="0 0 100 120" aria-hidden="true"><path fill="currentColor" d="M0 0h22v120H0zM78 0h22v120H78zM22 47h46v20H22z"/></svg>'
+WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>'
 
 
-def kitchen():
-    return f'<svg viewBox="0 0 400 500" {S}>{BG}{FLOOR}<rect x="30" y="60" width="130" height="110" fill="#C9A97E"/><rect x="170" y="60" width="130" height="110" fill="#C9A97E"/><path d="M215 0h70l-10 60h-50z" fill="#292B28"/><rect x="30" y="190" width="270" height="12" fill="#DAD3C5"/><rect x="30" y="202" width="270" height="198" fill="#98765B"/><path d="M165 202v198M97 202v198M232 202v198M30 300h270" stroke="#6F543E" stroke-width="2"/><g fill="#E6C9A0"><rect x="55" y="250" width="40" height="4"/><rect x="125" y="250" width="40" height="4"/><rect x="195" y="250" width="40" height="4"/><rect x="262" y="250" width="30" height="4"/></g><rect x="310" y="100" width="70" height="300" fill="#292B28"/><path d="M345 100v300" stroke="#444"/><rect x="334" y="230" width="3" height="50" fill="#E6C9A0"/><rect x="352" y="230" width="3" height="50" fill="#E6C9A0"/></svg>'
+def img(pid, w=1600):
+    return f"https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w={w}"
 
 
-def wardrobe():
-    return f'<svg viewBox="0 0 400 500" {S}>{BG}{FLOOR}<rect x="50" y="50" width="170" height="350" fill="#C9A97E"/><path d="M135 50v350" stroke="#B08F63" stroke-width="2"/><rect x="123" y="200" width="3" height="60" fill="#292B28"/><rect x="144" y="200" width="3" height="60" fill="#292B28"/><rect x="220" y="50" width="130" height="350" fill="#E5C99D" stroke="#B08F63" stroke-width="6"/><rect x="236" y="76" width="38" height="24" fill="#9AA08F"/><rect x="290" y="76" width="40" height="24" fill="#fff"/><path d="M220 130h130M220 210h130M220 290h130" stroke="#B08F63" stroke-width="4"/><rect x="238" y="168" width="40" height="38" fill="#98765B"/><rect x="292" y="248" width="38" height="38" fill="#98765B"/><rect x="368" y="70" width="14" height="330" fill="#DDE1DB" stroke="#292B28" stroke-width="3"/></svg>'
+def vid(vid_id, fps):
+    return f"https://videos.pexels.com/video-files/{vid_id}/{vid_id}-hd_1920_1080_{fps}fps.mp4"
 
 
-def living():
-    return f'<svg viewBox="0 0 400 500" {S}>{BG}<rect x="40" y="40" width="130" height="190" fill="#D8DFDA" stroke="#fff" stroke-width="5"/><path d="M105 40v190M40 135h130" stroke="#fff" stroke-width="4"/><rect x="210" y="90" width="150" height="110" fill="#DCD2C0"/><circle cx="260" cy="145" r="30" fill="#98765B"/><rect x="285" y="115" width="50" height="60" fill="#7A806F"/>{FLOOR}<rect x="60" y="300" width="270" height="85" rx="14" fill="#B8AB97"/><rect x="40" y="310" width="40" height="85" rx="14" fill="#A99C88"/><rect x="310" y="310" width="40" height="85" rx="14" fill="#A99C88"/><rect x="95" y="278" width="62" height="62" rx="8" fill="#98765B"/><rect x="170" y="284" width="62" height="56" rx="8" fill="#D8D0C3"/><rect x="245" y="278" width="62" height="62" rx="8" fill="#7A806F"/><rect x="110" y="415" width="170" height="10" fill="#98765B"/></svg>'
+def video(vid_id, fps, poster=None):
+    p = f' poster="{img(poster, 1600)}"' if poster else ''
+    return f'<video autoplay muted loop playsinline preload="metadata"{p}><source src="{vid(vid_id, fps)}" type="video/mp4"></video>'
 
 
-def interiors():
-    slats = ''.join(f'<path d="M{60 + i * 14} 30v250"/>' for i in range(1, 20))
-    return f'<svg viewBox="0 0 400 500" {S}>{BG}<rect x="60" y="30" width="280" height="250" fill="#98765B"/><g stroke="#7d6048" stroke-width="3">{slats}</g>{FLOOR}<rect x="60" y="270" width="280" height="90" rx="6" fill="#B8AB97"/><rect x="80" y="240" width="75" height="40" rx="6" fill="#fff"/><rect x="165" y="240" width="75" height="40" rx="6" fill="#fff"/><rect x="250" y="240" width="75" height="40" rx="6" fill="#9AA08F"/><rect x="60" y="322" width="280" height="18" fill="#7A806F"/><rect x="20" y="290" width="36" height="70" fill="#C9A97E"/><rect x="344" y="290" width="36" height="70" fill="#C9A97E"/><path d="M110 0v120M290 0v90" stroke="#292B28" stroke-width="2"/><circle cx="110" cy="130" r="14" fill="#F2E3C4"/><circle cx="290" cy="100" r="14" fill="#F2E3C4"/></svg>'
+def pic(pid, alt, w=1600, cls="rimg", extra="", cursor="View"):
+    return f'<div class="{cls}" data-cursor="{cursor}" {extra}><img src="{img(pid, w)}" alt="{alt}" loading="lazy" data-parallax></div>'
 
 
-def custom():
-    slats = ''.join(f'<path d="M{20 + i * 12} 276v124"/>' for i in range(1, 30))
-    return f'<svg viewBox="0 0 400 500" {S}>{BG}<path d="M120 200V110a80 80 0 0 1 160 0v90z" fill="#D8DFDA" stroke="#292B28" stroke-width="7"/>{FLOOR}<rect x="20" y="250" width="360" height="26" fill="#C9A97E"/><rect x="20" y="276" width="360" height="124" fill="#98765B"/><g stroke="#7d6048" stroke-width="3">{slats}</g><rect x="50" y="215" width="26" height="35" rx="10" fill="#D8D0C3"/><rect x="85" y="205" width="14" height="45" rx="7" fill="#292B28"/><rect x="305" y="220" width="60" height="30" fill="#9AA08F"/><path d="M20 440h360M20 432v16M380 432v16" stroke="#292B28" stroke-width="1.5" fill="none"/><text x="200" y="468" text-anchor="middle" font-size="12" letter-spacing="3" fill="#6F543E" font-family="Inter">YOUR WIDTH</text></svg>'
+# media library (Pexels photo ids)
+K = dict(wood=6489113, dark=7019014, island=4030908, light=1643384)
+W = dict(walk=6585750, shelves=6585617, dark=6580395, gallery=7031843)
+B = dict(walnut=6284232, suite=6585757, bright=7214332)
+L = dict(living=1571460, sofa=1457842)
+O = dict(office=8606292, open=36631699)
+D = dict(dining=8113036)
+V = dict(home=(7578547, 30), home2=(7578552, 30), lounge=(7578554, 30), kitchen=(15887128, 30), cnc=(13691885, 25),
+         workshop=(3147268, 30), lathe=(6789911, 25), luxe=(5744424, 30))
+
+NAV = [("index.html", "Home"), ("collections.html", "Collections"), ("manufacturing.html", "Manufacturing"),
+       ("projects.html", "Projects"), ("about.html", "About"), ("contact.html", "Contact")]
 
 
-def hero():
-    return '<svg viewBox="0 0 680 560"><rect x="40" y="30" width="170" height="230" fill="#D8DFDA"/><path d="M125 30v230M40 145h170" stroke="#F2EEE6" stroke-width="6"/><rect x="290" y="50" width="220" height="150" fill="#DCD2C0"/><circle cx="360" cy="115" r="46" fill="#98765B"/><rect x="398" y="72" width="70" height="86" fill="#7A806F"/><rect x="330" y="176" width="140" height="4" fill="#292B28"/><rect y="470" width="680" height="90" fill="#C4B29B"/><rect x="150" y="320" width="360" height="130" rx="22" fill="#B8AB97"/><rect x="118" y="340" width="60" height="120" rx="24" fill="#A99C88"/><rect x="482" y="340" width="60" height="120" rx="24" fill="#A99C88"/><rect x="190" y="290" width="100" height="100" rx="12" fill="#98765B"/><rect x="305" y="300" width="90" height="90" rx="12" fill="#D8D0C3"/><rect x="410" y="290" width="100" height="100" rx="12" fill="#7A806F"/><rect x="200" y="486" width="260" height="14" fill="#98765B"/><rect x="560" y="60" width="6" height="410" fill="#292B28"/><path d="M535 60h60l-10-50h-40z" fill="#F0E3C4"/><path d="M600 470q20-90-4-150M600 470q-30-70-50-120M600 470q40-80 40-130" stroke="#7A806F" stroke-width="14" stroke-linecap="round" fill="none"/></svg>'
-
-
-def wr():
-    return '<svg viewBox="0 0 400 400" style="width:78%"><ellipse cx="200" cy="370" rx="150" ry="10" fill="#292B28" opacity=".12"/><g id="wr" class="wr"><rect id="wr-top" x="100" y="40" width="200" height="40" fill="#C9A97E"/><rect id="wr-body" x="100" y="80" width="200" height="270" fill="#C9A97E"/><path d="M200 40v310" stroke="#292B28" stroke-opacity=".25" stroke-width="2"/><rect x="186" y="170" width="4" height="60" fill="#292B28"/><rect x="210" y="170" width="4" height="60" fill="#292B28"/><rect x="118" y="350" width="8" height="20" fill="#292B28"/><rect x="274" y="350" width="8" height="20" fill="#292B28"/></g></svg>'
-
-
-projs = [
-    ('res', 'Residential', 'Home, thoughtfully completed.', 'Project 014', interiors()),
-    ('com', 'Commercial', 'Fit-outs that keep working.', 'Project 021', kitchen()),
-    ('res', 'Residential', 'Kitchens that work as hard as you do.', 'Project 027', kitchen()),
-    ('com', 'Commercial', 'Order is calm.', 'Project 033', wardrobe()),
-    ('res', 'Residential', 'Room to breathe.', 'Project 039', living()),
-    ('cus', 'Custom', 'Made to your measure.', 'Project 044', custom()),
-]
-pj = ''.join(
-    f'<article class="proj rv d{i % 3 + 1}" data-t="{t}"><div class="art">{a}</div><div class="tb"><div><small>{lab}</small><p>{ti}</p></div><div>{no}</div></div></article>'
-    for i, (t, lab, ti, no, a) in enumerate(projs))
-cats = [
-    ('Modular Kitchens', '#98765B', 'Soft-close, made-to-measure carcasses in oak, walnut and laminate.', kitchen()),
-    ('Wardrobes &amp; Storage', '#98765B', 'Everything in its place. Sliding, hinged and walk-in systems.', wardrobe()),
-    ('Living &amp; Furniture', '#7A806F', 'Sofas, consoles and tables designed for proportion and comfort.', living()),
-    ('Interiors', '#292B28', 'Residential and commercial interiors, delivered end to end.', interiors()),
-]
-cc = ''.join(
-    f'<a href="#contact" class="cat rv d{i + 1}"><div class="art">{a}</div><div class="meta"><h3><span class="dot" style="background:{c}"></span>{n}</h3><p>{d}</p><span class="go">Explore →</span></div></a>'
-    for i, (n, c, d, a) in enumerate(cats))
-sw = [('#C9A97E', 'Natural Oak'), ('#98765B', 'Muted Walnut'), ('#292B28', 'Charcoal'), ('#7A806F', 'Sage'),
-      ('#DCD2C0', 'Linen'), ('#B8AB97', 'Stone'), ('#6F543E', 'Dark Walnut'), ('#F2EEE6', 'Ivory')]
-sws = ''.join(
-    f'<div class="sw rv" style="background:{c};{"outline:1px solid var(--line)" if c == "#F2EEE6" else ""}"><span>{n}</span></div>'
-    for c, n in sw)
-steps = [('01', 'Design', 'Drawings, 3D renders and site measurement before a single board is cut.'),
-         ('02', 'Cut', 'CNC panel processing for repeatable precision on every module.'),
-         ('03', 'Finish', 'Edge-banding, lamination and hardware fitting in-house.'),
-         ('04', 'Quality check', 'Every unit inspected and tagged before it leaves the line.'),
-         ('05', 'Install', 'Our own fitting crews deliver and install on site.')]
-st = ''.join(f'<div class="step rv d{i % 4 + 1}"><b>{n}</b><h3>{t}</h3><p>{d}</p></div>' for i, (n, t, d) in enumerate(steps))
-caps = [('Panel processing', 'CNC cutting, routing and drilling for accurate modular parts.'),
-        ('Edge-banding &amp; finishing', 'Clean, durable edges and surfaces across laminates and veneers.'),
-        ('Hardware &amp; assembly', 'Soft-close fittings and tested assembly lines for kitchens and wardrobes.')]
-cp = ''.join(f'<div class="cap rv"><h3>{t}</h3><p>{d}</p></div>' for t, d in caps)
-
-html = f'''<!doctype html>
+def layout(page, title, desc, body, light_top=False):
+    nav = ''.join(f'<a href="{h}" class="{"cur" if h == page else ""}">{t}</a>' for h, t in NAV)
+    mnav = ''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)
+    return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HEAVEN — Designed for better living | Modular Furniture &amp; Interiors</title>
-<meta name="description" content="HEAVEN designs and manufactures modular kitchens, wardrobes, furniture and interiors. Book a complimentary design consultation.">
+<title>{title}</title><meta name="description" content="{desc}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{img(K['wood'], 1200)}">
 <meta name="theme-color" content="#292B28"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css"></head><body>
-<div class="topbar">Complimentary design consultation · <a href="#contact" style="text-decoration:underline">Book a visit</a></div>
-<header class="site"><div class="wrap nav">
-<a href="#top" class="logo" aria-label="HEAVEN home">{mark}<span class="wm">HEAVEN</span></a>
-<nav class="menu" id="menu"><a href="#about">About</a><a href="#collections">Collections</a><a href="#studio">Design Studio</a><a href="#factory">Manufacturing</a><a href="#projects">Projects</a><a href="#materials">Materials</a></nav>
-<a class="btn solid" href="#contact">Book a visit</a><button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button></div></header>
-<main id="top">
-<section class="hero"><div class="wrap"><div>
-<span class="label rv">Furniture · Interiors · Living</span>
-<h1 class="rv d1">Designed for<br>better living.</h1>
-<p class="lead rv d2">Modular kitchens, wardrobes and interiors — designed with the discipline of an architectural studio and manufactured in our own factory.</p>
-<div class="cta rv d3"><a class="btn solid" href="#collections">Explore collections</a><a class="btn ghost" href="#contact">Book a design visit</a></div></div>
-<div class="hero-art rv d2">{hero()}</div></div><span class="scrollcue">Scroll ↓</span></section>
-<section class="stats"><div class="wrap">
-<div class="stat rv"><b data-count="150" data-suffix="+">150+</b><span>Projects delivered</span></div>
-<div class="stat rv d1"><b data-count="10" data-suffix="+">10+</b><span>Years of experience</span></div>
-<div class="stat rv d2"><b data-count="25000" data-suffix=" sq ft">25,000 sq ft</b><span>Factory floor</span></div>
-<div class="stat rv d3"><b data-count="5" data-suffix=" yr">5 yr</b><span>Structural warranty</span></div></div></section>
-<section id="about"><div class="wrap split"><div><i class="shelf rv"></i><span class="label rv">The HEAVEN idea</span>
-<h2 class="rv d1" style="margin:16px 0 24px">A better-designed space creates a better everyday life.</h2>
-<p class="lead rv d2">“Heaven” is read emotionally and architecturally, never literally. It is the feeling of entering a beautifully designed home: calm, balanced, and quietly confident.</p>
-<p class="quote rv d3">Premium without being distant. Priced and presented to feel approachable.</p></div>
-<ul class="principles rv d2"><li><b>01</b><span><strong>Structure first.</strong> The frame leads.</span></li><li><b>02</b><span><strong>Warmth from materials.</strong> Oak, walnut, linen, stone.</span></li><li><b>03</b><span><strong>Quiet confidence.</strong> Space is part of the design.</span></li><li><b>04</b><span><strong>Function you can feel.</strong> Beauty that works.</span></li><li><b>05</b><span><strong>Built to scale.</strong> From a label to a showroom.</span></li></ul></div></section>
-<section id="collections" style="background:var(--paper)"><div class="wrap"><div class="head"><div><i class="shelf"></i><span class="label">Collections</span><h2 style="margin-top:14px">Four businesses,<br>one standard.</h2></div><p class="lead">Everything we make is considered for proportion, function and the feeling of arriving home.</p></div><div class="cats">{cc}</div></div></section>
-<section id="studio" class="config"><div class="wrap split"><div class="stage rv"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>{wr()}</div>
-<div><i class="shelf"></i><span class="label">Design studio · Made to measure</span><h2 style="margin:14px 0 18px">Linea Wardrobe, 2-Door</h2><p class="lead" style="margin-bottom:32px">Modular carcass with soft-close hinges and adjustable internal shelving. Choose a finish and width to preview.</p>
-<span class="label">Finish · <span id="fname">Natural Oak</span></span>
-<div class="chips" id="chips"><button class="chip" aria-pressed="true" aria-label="Natural Oak" data-c="#C9A97E" data-n="Natural Oak" style="background:#C9A97E"></button><button class="chip" aria-pressed="false" aria-label="Walnut" data-c="#98765B" data-n="Muted Walnut" style="background:#98765B"></button><button class="chip" aria-pressed="false" aria-label="Charcoal" data-c="#292B28" data-n="Charcoal" style="background:#292B28"></button><button class="chip" aria-pressed="false" aria-label="Sage" data-c="#7A806F" data-n="Sage" style="background:#7A806F"></button></div>
-<span class="label">Width (mm)</span><div class="sizes" id="sizes"><button class="size" aria-pressed="false" data-s=".8">W 900</button><button class="size" aria-pressed="true" data-s="1">W 1200</button><button class="size" aria-pressed="false" data-s="1.18">W 1800</button></div>
-<p class="specs">Made-to-measure carcass · Dimensions W <span id="wdim">1200</span> × D 580 × H 2100 mm</p><a class="btn solid" href="#contact">Request a quote</a></div></div></section>
-<section id="factory" class="factory"><div class="wrap"><div class="head" style="margin-bottom:0"><div><i class="shelf"></i><span class="label">Manufacturing</span><h2 style="margin-top:14px;max-width:700px">From drawing board to doorstep.</h2></div><p class="lead">One brand, one factory, one standard — design, manufacture and installation under a single roof.</p></div>
-<div class="steps">{st}</div><div class="caps">{cp}</div></div></section>
-<section id="projects"><div class="wrap"><div class="head"><div><i class="shelf"></i><span class="label">Selected work</span><h2 style="margin-top:14px">Projects</h2></div><div class="filters" id="filters"><button class="on" data-f="all">All</button><button data-f="res">Residential</button><button data-f="com">Commercial</button><button data-f="cus">Custom</button></div></div><div class="projects">{pj}</div><p class="note">Illustrative artwork — to be replaced with real project photography.</p></div></section>
-<section id="materials" class="materials"><div class="wrap"><div class="head"><div><i class="shelf"></i><span class="label">Material library</span><h2 style="margin-top:14px">Honest materials,<br>warm finishes.</h2></div><p class="lead">Visit the studio to touch every finish — oak, walnut, linen and stone.</p></div><div class="swatches">{sws}</div></div></section>
-<section><div class="wrap why"><div class="rv"><h3>Made to measure</h3><p>Every piece fits your room, not the other way round.</p></div><div class="rv d1"><h3>Own factory</h3><p>Direct control of quality, timelines and cost.</p></div><div class="rv d2"><h3>Honest value</h3><p>Plain claims, real value, priced to feel approachable.</p></div><div class="rv d3"><h3>Design to install</h3><p>One team from first sketch to final fitting.</p></div></div></section>
-<section id="contact" class="contact"><div class="wrap split"><div><i class="shelf"></i><span class="label">Book a design visit</span><h2 style="margin:14px 0 20px">Let’s design your space.</h2><p class="lead">Tell us about your project. Our design team will get in touch to schedule a complimentary consultation.</p>
-<div class="info"><div><b>Owner</b>Akash Singh Jadhaun</div><div><b>Showroom &amp; Factory</b>[Address — to be confirmed]</div><div><b>Phone / WhatsApp</b>+91 XXXXX XXXXX</div><div><b>Email</b>hello@heaven.example</div></div></div>
-<form id="enq"><div class="row"><input name="name" placeholder="Your name" required><input name="phone" type="tel" placeholder="Phone number" required></div><select name="type"><option>Modular Kitchen</option><option>Wardrobes &amp; Storage</option><option>Living &amp; Furniture</option><option>Residential Interiors</option><option>Commercial Interiors</option><option>Custom Furniture</option></select><textarea name="msg" rows="4" placeholder="Tell us about your project"></textarea><button class="btn light" type="submit">Send on WhatsApp</button></form></div></section>
+<link rel="preconnect" href="https://images.pexels.com"><link rel="preconnect" href="https://videos.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"></head>
+<body class="loading{' light-top' if light_top else ''}" data-page="{page}">
+<div class="loader" aria-hidden="true"><div class="mk">{MARK}</div><span class="tag">Designed for better living</span><span class="count">0</span></div>
+<div class="pt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="cursor" aria-hidden="true"><div class="dot"></div></div><div class="cursor-ring" aria-hidden="true">View</div>
+<header class="hdr"><div class="wrap bar">
+<a href="index.html" class="logo" aria-label="HEAVEN home">{MARK}<span class="wm">HEAVEN</span></a>
+<nav class="nav">{nav}</nav>
+<a class="btn magnetic" href="contact.html">Book a visit <i class="arr"></i></a>
+<button class="burger" aria-label="Open menu"><i></i><i></i></button></div></header>
+<div class="mnav"><nav>{mnav}</nav><small>Furniture · Interiors · Living</small></div>
+<main>
+{body}
 </main>
-<footer><div class="wrap"><div><div class="logo" style="color:var(--ivory)">{mark}<span class="wm">HEAVEN</span></div><p style="margin-top:16px;font-size:14px;max-width:280px">Designed for better living.<br>Furniture · Interiors · Living</p></div>
-<div><h4>Collections</h4><ul><li><a href="#collections">Kitchens</a></li><li><a href="#collections">Wardrobes</a></li><li><a href="#collections">Living</a></li><li><a href="#collections">Interiors</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#factory">Manufacturing</a></li><li><a href="#projects">Projects</a></li></ul></div>
-<div><h4>Connect</h4><ul><li><a href="https://www.instagram.com/the_spacepreneur/" target="_blank" rel="noopener">Instagram</a></li><li><a href="#contact">WhatsApp</a></li><li><a href="#contact">Book a visit</a></li></ul></div>
-<div class="fm"><span>© 2026 HEAVEN</span><span>Designed for better living.</span></div></div></footer>
-<a class="wa" href="#contact">Book a visit</a>
+<footer class="ftr"><div class="wrap">
+<div class="top"><div><span class="label"><i class="shelf"></i>Start a project</span><p class="md" style="color:var(--iv);margin:22px 0 34px;max-width:620px">Let’s make your space feel like home.</p><a href="contact.html" class="btn light magnetic">Book a design visit <i class="arr"></i></a></div>
+<div><h4>Explore</h4><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul></div>
+<div><h4>Collections</h4><ul><li><a href="collections.html#kitchens">Modular Kitchens</a></li><li><a href="collections.html#wardrobes">Wardrobes</a></li><li><a href="collections.html#living">Living &amp; Bedroom</a></li><li><a href="collections.html#interiors">Interiors</a></li><li><a href="collections.html#custom">Custom Furniture</a></li></ul></div>
+<div><h4>Connect</h4><ul><li><a href="https://www.instagram.com/the_spacepreneur/" target="_blank" rel="noopener">Instagram</a></li><li><a href="contact.html" data-wa>WhatsApp</a></li><li><a href="contact.html">Showroom visit</a></li></ul></div></div>
+<div class="big">HEAVEN</div>
+<div class="bot"><span>© 2026 HEAVEN · All rights reserved</span><span>Designed for better living.</span></div>
+<p class="credit">Imagery and film: Pexels (placeholder until project photography is shot).</p></div></footer>
+<a class="wa" href="contact.html" data-wa aria-label="Chat on WhatsApp">{WA_ICON}</a>
+<div class="lb" aria-hidden="true"><button class="x">Close</button><figure><img alt=""><p></p></figure></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="js/main.js"></script></body></html>'''
-open('index.html', 'w').write(html)
-print('ok', len(html))
+
+
+def page_hero(crumb, title, lead, right=""):
+    return f'''<section class="phero wrap"><div class="crumb label"><a href="index.html">Home</a><span>/</span><span>{crumb}</span></div>
+<h1 class="xl split">{title}</h1>
+<div class="meta"><p class="lead fade">{lead}</p>{right}</div></section>'''
+
+
+def cta(v="home2"):
+    i, f = V[v]
+    return f'''<section class="cta"><div class="media" data-speed>{video(i, f)}</div><div class="in wrap">
+<span class="label"><i class="shelf"></i>Complimentary design consultation</span>
+<h2 class="lg split">Your space,<br>made to measure.</h2>
+<a href="contact.html" class="btn light magnetic">Book a design visit <i class="arr"></i></a></div></section>'''
+
+
+# ---------------- HOME ----------------
+collections = [
+    ("01", "Modular Kitchens", "Kitchens that work as hard as you do — soft-close, made to measure.", K['wood'], "kitchens"),
+    ("02", "Wardrobes & Storage", "Everything in its place. Hinged, sliding and walk-in systems.", W['walk'], "wardrobes"),
+    ("03", "Living & Bedroom", "Panelling, beds, consoles and media walls in warm walnut.", B['walnut'], "living"),
+    ("04", "Commercial Interiors", "Offices and retail fit-outs delivered on schedule.", O['office'], "interiors"),
+    ("05", "Custom Furniture", "One-off pieces built from your drawings.", D['dining'], "custom"),
+]
+hcards = ''.join(f'''<a class="hcard" href="collections.html#{a}"><div class="rimg" data-cursor="Explore"><span class="tag">{t.split(' ')[0]}</span><img src="{img(p, 1200)}" alt="{t}" loading="lazy"></div>
+<div class="cap"><h3 class="sm">{t}</h3><span class="num">{n}</span></div><p>{d}</p></a>''' for n, t, d, p, a in collections)
+
+home = f'''
+<section class="hero"><div class="media" data-hero-media>{video(*V['home'], poster=L['living'])}</div>
+<div class="in wrap"><span class="label fade"><i class="shelf"></i>Furniture · Interiors · Living</span>
+<h1 class="xl split">Designed for<br>better living.</h1>
+<div class="row"><p class="fade">Modular kitchens, wardrobes and complete interiors — designed with the discipline of an architectural studio and built in our own factory.</p>
+<div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap"><a href="collections.html" class="btn light magnetic">Explore collections <i class="arr"></i></a><span class="scroll-cue"><i></i>Scroll</span></div></div></div></section>
+
+<section class="pad wrap"><span class="label"><i class="shelf"></i>The HEAVEN idea</span>
+<p class="statement words" style="margin-top:36px">A better-designed space creates a better everyday life. We design and manufacture furniture, storage and interiors around the way you live — <em>considered</em> for proportion, function and the feeling of arriving home.</p>
+<div style="margin-top:50px"><a href="about.html" class="link">Our story</a></div></section>
+
+<section class="hz dark pad" data-hz><div class="track">
+<div class="intro"><div><span class="label"><i class="shelf"></i>Collections</span><h2 class="lg split" style="margin-top:24px">Five ways<br>to live better.</h2></div>
+<p class="lead">From a single wardrobe to a complete home — one brand, one standard, from drawing board to doorstep.</p></div>
+{hcards}</div><div class="progress"><i></i></div></section>
+
+<section class="pad wrap"><div class="feature">
+<div style="position:relative"><div class="rimg" data-cursor="Play" style="aspect-ratio:4/5">{video(*V['cnc'])}</div>
+<div class="floating rimg"><img src="{img(W['shelves'], 800)}" alt="Finished wardrobe interior" loading="lazy"></div></div>
+<div class="ftext"><span class="label"><i class="shelf"></i>Our own factory</span><h2 class="lg split">Made by us.<br>Not sourced.</h2>
+<p class="lead fade">Every panel is cut, edged, drilled and assembled in our own manufacturing facility — so quality, timelines and price stay in our hands, not a supplier’s.</p>
+<ul class="ticks fade"><li><span>CNC panel processing</span><span>Precision</span></li><li><span>Edge-banding &amp; finishing</span><span>Durability</span></li><li><span>Hardware &amp; assembly</span><span>Soft-close</span></li><li><span>Quality check before dispatch</span><span>Every unit</span></li></ul>
+<a href="manufacturing.html" class="btn magnetic">Inside the factory <i class="arr"></i></a></div></div></section>
+
+<section class="dark pad"><div class="wrap"><span class="label"><i class="shelf"></i>In numbers</span>
+<h2 class="md split" style="margin:24px 0 60px;max-width:900px">Years of experience, hundreds of homes, one factory floor.</h2>
+<div class="stats"><div class="stat"><b data-count="150" data-suffix="+">0</b><span>Projects delivered</span></div><div class="stat"><b data-count="10" data-suffix="+">0</b><span>Years of experience</span></div><div class="stat"><b data-count="25" data-suffix="K">0</b><span>Sq ft factory</span></div><div class="stat"><b data-count="5" data-suffix=" yr">0</b><span>Structural warranty</span></div></div></div></section>
+
+<section class="pad wrap"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:70px"><div><span class="label"><i class="shelf"></i>Selected work</span><h2 class="lg split" style="margin-top:24px">Spaces we’ve<br>completed.</h2></div><a href="projects.html" class="link">All projects</a></div>
+<div class="pgrid">
+<a href="projects.html" class="proj p-a">{pic(K['dark'], 'Modern kitchen project', 1600, cursor='Open')}<div class="cap"><h3>Residence, modular kitchen</h3><small>Kitchen · 2026</small></div></a>
+<a href="projects.html" class="proj p-b">{pic(B['walnut'], 'Walnut bedroom suite', 1000, cursor='Open')}<div class="cap"><h3>Walnut master suite</h3><small>Bedroom</small></div></a>
+<a href="projects.html" class="proj p-c">{pic(W['gallery'], 'Walk-in wardrobe', 1000, cursor='Open')}<div class="cap"><h3>Gallery walk-in</h3><small>Wardrobe</small></div></a>
+<a href="projects.html" class="proj p-d">{pic(O['office'], 'Office interior', 1600, cursor='Open')}<div class="cap"><h3>Corporate studio fit-out</h3><small>Commercial</small></div></a></div></section>
+
+<div class="marquee"><div class="track"><span>Designed for better living <b></b> <span class="o">Furniture</span> <b></b> Interiors <b></b> <span class="o">Living</span> <b></b></span><span>Designed for better living <b></b> <span class="o">Furniture</span> <b></b> Interiors <b></b> <span class="o">Living</span> <b></b></span></div></div>
+{cta()}'''
+
+# ---------------- COLLECTIONS ----------------
+cat_rows = [
+    ("kitchens", "01", "Modular Kitchens", "Kitchens that work as hard as you do. Made-to-measure carcasses, soft-close fittings and finishes chosen for warmth and wear.", ["L-shape", "U-shape", "Island", "Parallel", "Tall units"], K['wood']),
+    ("wardrobes", "02", "Wardrobes & Storage", "Order is calm. Hinged, sliding and walk-in systems with internal drawers, lighting and adjustable shelving.", ["Sliding", "Hinged", "Walk-in", "Loft units", "Lighting"], W['walk']),
+    ("living", "03", "Living & Bedroom", "Panelled headboards, media walls, beds and consoles in honest oak and walnut.", ["Beds", "Wall panelling", "TV units", "Side tables"], B['walnut']),
+    ("interiors", "04", "Residential & Commercial Interiors", "Complete interiors, end to end — design, manufacture, site work and installation under one team.", ["Homes", "Offices", "Retail", "Turnkey"], O['office']),
+    ("custom", "05", "Custom Furniture", "Made to your measure. Dining tables, study desks and one-off pieces built from your drawing.", ["Dining", "Study", "Pooja units", "One-off"], D['dining']),
+]
+rows = ''.join(f'''<div class="crow" id="{a}">{pic(p, t, 1400, cursor='View')}
+<div><span class="idx">{n} / 05</span><h2 class="md split">{t}</h2><p class="lead fade">{d}</p>
+<div class="chips fade">{''.join(f'<span>{c}</span>' for c in chips)}</div><a href="contact.html" class="btn magnetic">Enquire <i class="arr"></i></a></div></div>''' for a, n, t, d, chips, p in cat_rows)
+mats = [("#C9A97E", "Natural Oak"), ("#98765B", "Muted Walnut"), ("#292B28", "Charcoal"), ("#7A806F", "Sage"),
+        ("#DCD2C0", "Linen"), ("#B8AB97", "Stone"), ("#6F543E", "Dark Walnut"), ("#F2EEE6", "Ivory")]
+mat_html = ''.join(f'<div class="mat{" plain" if c in ("#292B28", "#7A806F", "#F2EEE6") else ""}{" lt" if c in ("#C9A97E", "#DCD2C0", "#B8AB97", "#F2EEE6") else ""}" style="background:{c}{";outline:1px solid var(--line)" if c == "#F2EEE6" else ""}"><span>{n}</span></div>' for c, n in mats)
+coll = page_hero("Collections", "Collections.", "Kitchens, wardrobes, living and complete interiors — each made to measure in our own factory.", '<a href="#kitchens" class="link">Start with kitchens</a>') + f'''
+<div class="wide-media" data-cursor="Play">{video(*V['kitchen'])}</div>
+<section class="wrap" style="padding-top:clamp(40px,6vw,90px)">{rows}</section>
+<section class="pad dark"><div class="wrap"><div class="feature"><div class="ftext"><span class="label"><i class="shelf"></i>Material library</span><h2 class="lg split">Honest materials,<br>warm finishes.</h2><p class="lead fade">Oak, walnut, linen and stone. Visit the studio to see and touch every finish before you decide.</p><a href="contact.html" class="btn light magnetic">Visit the studio <i class="arr"></i></a></div><div class="mats">{mat_html}</div></div></div></section>
+{cta("lounge")}'''
+
+# ---------------- MANUFACTURING ----------------
+steps = [("01", "Design & measure", "Site measurement, layouts and 3D visuals before a single board is cut. You sign off every dimension.", K['island']),
+         ("02", "CNC cutting", "Panels are cut, routed and drilled on CNC machines for repeatable precision on every module.", None),
+         ("03", "Edge & finish", "Edge-banding, lamination and surface finishing in-house for clean, durable edges.", W['shelves']),
+         ("04", "Quality check", "Every unit is inspected, hardware-tested and tagged before it leaves the line.", W['dark']),
+         ("05", "Install", "Our own crews deliver and install on site, then walk you through care and use.", B['suite'])]
+scards = ''.join(f'''<div class="scard"><span class="n">{n}</span><div><h3 class="md" style="font-size:clamp(28px,3vw,48px)">{t}</h3><p>{d}</p></div>
+<div class="rimg">{video(*V['cnc']) if p is None else f'<img src="{img(p, 1000)}" alt="{t}" loading="lazy">'}</div></div>''' for n, t, d, p in steps)
+manu = f'''
+<section class="hero"><div class="media" data-hero-media>{video(*V['workshop'])}</div>
+<div class="in wrap"><span class="label fade"><i class="shelf"></i>Manufacturing</span><h1 class="xl split">From drawing<br>board to doorstep.</h1>
+<div class="row"><p class="fade">One factory, one standard. Modern machines for every stage of production — cutting, edging, drilling, finishing and assembly.</p><span class="scroll-cue"><i></i>Scroll</span></div></div></section>
+<section class="pad wrap"><span class="label"><i class="shelf"></i>Why our own factory</span>
+<p class="statement words" style="margin-top:36px">When the same team designs, manufactures and installs, nothing gets lost in between. That is how we keep <em>quality</em>, timelines and honest pricing under one roof.</p></section>
+<section class="dark pad"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:60px"><div><span class="label"><i class="shelf"></i>The process</span><h2 class="lg split" style="margin-top:24px">Five steps.<br>No shortcuts.</h2></div><p class="lead fade">Every HEAVEN piece follows the same path from first sketch to final fitting.</p></div>
+<div class="stack">{scards}</div></div></section>
+<section class="pad wrap"><span class="label"><i class="shelf"></i>Capabilities</span><h2 class="lg split" style="margin:24px 0 60px">Machines for<br>every stage.</h2>
+<div class="caps">
+<div class="cap fade"><div class="ic">01</div><h3>Panel processing</h3><p>CNC cutting, routing and drilling for accurate, repeatable modular parts.</p></div>
+<div class="cap fade"><div class="ic">02</div><h3>Edge-banding</h3><p>Clean, sealed edges across laminates, veneers and acrylic finishes.</p></div>
+<div class="cap fade"><div class="ic">03</div><h3>Hardware &amp; assembly</h3><p>Soft-close hinges, channels and lift-ups fitted and tested in-house.</p></div>
+<div class="cap fade"><div class="ic">04</div><h3>Finishing</h3><p>Lamination, veneer, PU and lacquer finishes with consistent colour.</p></div>
+<div class="cap fade"><div class="ic">05</div><h3>Quality control</h3><p>Dimension, finish and hardware checks on every unit before dispatch.</p></div>
+<div class="cap fade"><div class="ic">06</div><h3>Installation</h3><p>Trained fitting crews and after-sales support after handover.</p></div></div></section>
+<div class="wide-media" data-cursor="Play">{video(*V['lathe'])}</div>
+{cta()}'''
+
+# ---------------- PROJECTS ----------------
+plist = [("res", "Residence kitchen", "Kitchen", K['dark']), ("res", "Walnut master suite", "Bedroom", B['walnut']),
+         ("res", "Gallery walk-in", "Wardrobe", W['gallery']), ("com", "Corporate studio", "Office", O['office']),
+         ("res", "Concrete & oak kitchen", "Kitchen", K['wood']), ("cus", "Family dining table", "Custom", D['dining']),
+         ("res", "Open shelving closet", "Wardrobe", W['shelves']), ("com", "Open-plan workspace", "Office", O['open']),
+         ("res", "Island kitchen", "Kitchen", K['island']), ("res", "Light living room", "Living", L['living']),
+         ("res", "Hotel-style suite", "Bedroom", B['suite']), ("res", "Charcoal wardrobe", "Wardrobe", W['dark'])]
+pm = ''.join(f'''<a class="proj" data-t="{t}" data-lb="{img(p, 2000)}" data-title="{n}" href="#">{pic(p, n, 900, cursor='Open')}<div class="cap"><h3>{n}</h3><small>{c}</small></div></a>''' for t, n, c, p in plist)
+proj = page_hero("Projects", "Selected<br>work.", "Homes, offices and one-off pieces — designed, made and installed by HEAVEN.",
+                 '<div class="filters"><button class="on" data-f="all">All</button><button data-f="res">Residential</button><button data-f="com">Commercial</button><button data-f="cus">Custom</button></div>') + f'''
+<section class="wrap" style="padding-bottom:clamp(90px,10vw,160px)"><div class="pmas">{pm}</div></section>{cta("lounge")}'''
+
+# ---------------- ABOUT ----------------
+principles = [("01", "Structure first", "The frame leads."), ("02", "Warmth from materials", "Oak, walnut, linen, stone."),
+              ("03", "Quiet confidence", "Space is part of the design."), ("04", "Function you can feel", "Beauty that works."),
+              ("05", "Built to scale", "From a label to a showroom.")]
+about = page_hero("About", "Premium,<br>never distant.", "HEAVEN designs and makes furniture, storage and interiors around the way people live.") + f'''
+<div class="wide-media" data-cursor="View"><img src="{img(L['living'], 2000)}" alt="Living room interior" data-parallax></div>
+<section class="pad wrap"><span class="label"><i class="shelf"></i>The name</span>
+<p class="statement words" style="margin-top:36px">“Heaven” is read emotionally and architecturally, never literally. It is the feeling of entering a beautifully designed home — <em>calm</em>, balanced, and quietly confident.</p></section>
+<section class="pad wrap" style="padding-top:0"><div class="founder">
+<div class="card fade"><span class="label" style="color:var(--wal-l)">Founder</span>{MARK}<div><p class="sm">Akash Singh Jadhaun</p><span class="label" style="color:var(--wal-l)">Founder &amp; Director</span></div></div>
+<div><span class="label"><i class="shelf"></i>From the founder</span><p class="quote split-soft" style="margin:30px 0 40px">We started HEAVEN to make well-designed homes feel within reach — designed with the discipline of an architect, built in our own factory, and priced to feel approachable.</p>
+<ul class="ticks fade"><li><span>Modular furniture, wardrobes, kitchens and cabinetry</span><span>01</span></li><li><span>Custom and made-to-order furniture</span><span>02</span></li><li><span>Residential and commercial interiors</span><span>03</span></li><li><span>Online home-living store, growing into accessories</span><span>04</span></li></ul></div></div></section>
+<section class="dark pad"><div class="wrap"><span class="label"><i class="shelf"></i>Design principles</span><h2 class="lg split" style="margin:24px 0 70px">How we<br>show up.</h2>
+<div class="principles">{''.join(f'<div class="fade"><b>{n}</b><h3>{t}</h3><p>{d}</p></div>' for n, t, d in principles)}</div></div></section>
+<section class="pad wrap"><div class="feature rev"><div class="ftext"><span class="label"><i class="shelf"></i>Who we design for</span><h2 class="lg split">Homes, studios<br>and businesses.</h2>
+<ul class="ticks fade"><li><span>Homeowners building a first considered home</span><span>Residential</span></li><li><span>Developers &amp; commercial clients needing reliable fit-outs</span><span>Commercial</span></li><li><span>Architects &amp; designers specifying modular systems</span><span>Trade</span></li><li><span>Online shoppers furnishing with confidence</span><span>Retail</span></li></ul>
+<a href="projects.html" class="btn magnetic">See our work <i class="arr"></i></a></div>
+{pic(B['bright'], 'Bright bedroom interior', 1400)}</div></section>
+{cta()}'''
+
+# ---------------- CONTACT ----------------
+opts = ["Modular Kitchen", "Wardrobes", "Living & Bedroom", "Full Home Interior", "Commercial", "Custom Furniture"]
+contact = page_hero("Contact", "Let’s design<br>your space.", "Tell us about your project. Our design team will call you to schedule a complimentary consultation.") + f'''
+<section class="wrap" style="padding-bottom:clamp(90px,10vw,160px)"><div class="cgrid">
+<div>{pic(K['light'], 'Kitchen interior', 1200, extra='style="aspect-ratio:4/5"')}
+<div class="cinfo"><div><b>Founder</b>Akash Singh Jadhaun</div><div><b>Showroom &amp; factory</b>[Address to be confirmed]</div><div><b>Phone / WhatsApp</b><a href="#" data-wa>+91 XXXXX XXXXX</a></div><div><b>Email</b>hello@heaven.example</div><div><b>Instagram</b><a href="https://www.instagram.com/the_spacepreneur/" target="_blank" rel="noopener">@the_spacepreneur</a></div></div></div>
+<div><form class="enq" id="enq"><span class="label"><i class="shelf"></i>Enquiry</span>
+<p class="label" style="margin-top:34px;color:#7b7e77">I’m interested in</p><div class="opts">{''.join(f'<label><input type="radio" name="type" value="{o}" {"checked" if i == 0 else ""}><span>{o}</span></label>' for i, o in enumerate(opts))}</div>
+<div class="two"><div class="fld"><input id="f-name" name="name" placeholder=" " required><label for="f-name">Your name</label></div><div class="fld"><input id="f-phone" name="phone" type="tel" placeholder=" " required><label for="f-phone">Phone number</label></div></div>
+<div class="two"><div class="fld"><input id="f-city" name="city" placeholder=" "><label for="f-city">City</label></div><div class="fld"><input id="f-budget" name="budget" placeholder=" "><label for="f-budget">Approx. budget</label></div></div>
+<div class="fld"><textarea id="f-msg" name="msg" rows="4" placeholder=" "></textarea><label for="f-msg">Tell us about your space</label></div>
+<div style="margin-top:34px"><button class="btn solid magnetic" type="submit">Send on WhatsApp <i class="arr"></i></button></div></form>
+<div class="faq" style="margin-top:90px"><span class="label"><i class="shelf"></i>Questions</span>
+<details><summary>Is the design consultation really free?<i></i></summary><p>Yes. We visit or meet you at the studio, understand your space and share a layout and estimate before you commit.</p></details>
+<details><summary>How long does a modular kitchen take?<i></i></summary><p>Timelines depend on size and finish. We share a production and installation schedule with every quote.</p></details>
+<details><summary>Do you work with architects and builders?<i></i></summary><p>Yes — we work directly from your drawings and manufacture to specification for residential and commercial projects.</p></details>
+<details><summary>What warranty do you offer?<i></i></summary><p>Every HEAVEN piece carries a structural warranty and after-sales support. Details are shared with your quote.</p></details></div></div></div></section>'''
+
+PAGES = [
+    ("index.html", "HEAVEN — Designed for better living | Modular Kitchens, Wardrobes & Interiors", "HEAVEN designs and manufactures modular kitchens, wardrobes, furniture and interiors in its own factory. Book a complimentary design consultation.", home, False),
+    ("collections.html", "Collections — HEAVEN", "Modular kitchens, wardrobes, living and bedroom furniture, interiors and custom furniture by HEAVEN.", coll, True),
+    ("manufacturing.html", "Manufacturing — HEAVEN", "Inside the HEAVEN factory: CNC processing, edge-banding, finishing, quality control and installation.", manu, False),
+    ("projects.html", "Projects — HEAVEN", "Selected residential, commercial and custom projects designed and built by HEAVEN.", proj, True),
+    ("about.html", "About — HEAVEN", "HEAVEN — premium without being distant. Founded by Akash Singh Jadhaun.", about, True),
+    ("contact.html", "Contact — HEAVEN", "Book a complimentary design consultation with HEAVEN.", contact, True),
+]
+for fn, t, d, b, lt in PAGES:
+    open(fn, "w").write(layout(fn, t, d, b, lt))
+    print("wrote", fn)
