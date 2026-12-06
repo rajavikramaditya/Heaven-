@@ -206,3 +206,4 @@ form.enq{display:grid;gap:8px}
 .hz .track{flex-direction:column;width:auto}.hcard{width:100%}.hz .intro{width:100%;padding:0 0 30px}.progress{display:none}}
 @media(max-width:560px){.pmas{columns:1}.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat{padding-left:0!important;border-left:0!important;border-bottom:1px solid var(--line-l);padding-bottom:30px}.principles{grid-template-columns:1fr}.ftr .top{grid-template-columns:1fr}.hero .row{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ftr .orbit{color:var(--iv);font-weight:600;letter-spacing:.18em}

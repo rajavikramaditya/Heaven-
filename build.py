@@ -67,7 +67,7 @@ def layout(page, title, desc, body, light_top=False):
 <div><h4>Collections</h4><ul><li><a href="collections.html#kitchens">Modular Kitchens</a></li><li><a href="collections.html#wardrobes">Wardrobes</a></li><li><a href="collections.html#living">Living &amp; Bedroom</a></li><li><a href="collections.html#interiors">Interiors</a></li><li><a href="collections.html#custom">Custom Furniture</a></li></ul></div>
 <div><h4>Connect</h4><ul><li><a href="https://www.instagram.com/the_spacepreneur/" target="_blank" rel="noopener">Instagram</a></li><li><a href="contact.html" data-wa>WhatsApp</a></li><li><a href="contact.html">Showroom visit</a></li></ul></div></div>
 <div class="big">HAVEN</div>
-<div class="bot"><span>© 2026 HAVEN · All rights reserved</span><span>Designed for better living.</span></div>
+<div class="bot"><span>© 2026 HAVEN · All rights reserved</span><span>Designed &amp; developed by <b class="orbit">Orbit Core</b></span></div>
 <p class="credit">Imagery and film: Pexels (placeholder until project photography is shot).</p></div></footer>
 <a class="wa" href="contact.html" data-wa aria-label="Chat on WhatsApp">{WA_ICON}</a>
 <div class="lb" aria-hidden="true"><button class="x">Close</button><figure><img alt=""><p></p></figure></div>
