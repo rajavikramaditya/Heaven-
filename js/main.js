@@ -1,5 +1,6 @@
 (() => {
   const WA = '91XXXXXXXXXX'; // TODO: client WhatsApp number (country code + number, digits only)
+  const TEL = '+91XXXXXXXXXX'; // TODO: client phone number
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const body = document.body, loader = $('.loader');
   let lenis = null;
@@ -8,6 +9,7 @@
 
   // WhatsApp links (work even without GSAP)
   $$('[data-wa]').forEach(a => { a.href = `https://wa.me/${WA}`; a.target = '_blank'; a.rel = 'noopener'; });
+  $$('[data-tel]').forEach(a => a.href = `tel:${TEL}`);
   const form = $('#enq');
   if (form) form.addEventListener('submit', e => {
     e.preventDefault(); const f = new FormData(form);
@@ -163,6 +165,65 @@
 
   function initPlain() { initShared(); }
   function initShared() {
+    // rotating hero word
+    $$('.rot').forEach(r => {
+      const words = r.dataset.words.split('|'); let i = 0; const s = $('span', r);
+      setInterval(() => {
+        i = (i + 1) % words.length;
+        if (window.gsap && !reduce) gsap.to(s, { yPercent: -100, opacity: 0, duration: .45, ease: 'power3.in', onComplete: () => { s.textContent = words[i]; gsap.fromTo(s, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, ease: 'power3.out' }); } });
+        else s.textContent = words[i];
+      }, 2600);
+    });
+    // before / after slider
+    $$('.ba').forEach(ba => {
+      let drag = false;
+      const set = x => { const r = ba.getBoundingClientRect(); ba.style.setProperty('--p', Math.max(2, Math.min(98, (x - r.left) / r.width * 100)) + '%'); };
+      ba.addEventListener('pointerdown', e => { drag = true; set(e.clientX); });
+      addEventListener('pointermove', e => drag && set(e.clientX));
+      addEventListener('pointerup', () => drag = false);
+      ba.addEventListener('mousemove', e => { if (matchMedia('(hover:hover)').matches) set(e.clientX); });
+    });
+    // finish switcher
+    $$('.fchips button').forEach(b => b.addEventListener('click', () => {
+      $$('.fchips button').forEach(x => x.classList.toggle('on', x === b));
+      $$('.fsw img').forEach(im => im.classList.toggle('on', im.dataset.f === b.dataset.f));
+    }));
+    // hover image list
+    const hf = $('.hfloat');
+    if (hf && matchMedia('(hover:hover)').matches) {
+      const hi = $('img', hf);
+      $$('.hlist a').forEach(a => {
+        a.addEventListener('mouseenter', () => { hi.src = a.dataset.img; hf.classList.add('on'); });
+        a.addEventListener('mouseleave', () => hf.classList.remove('on'));
+      });
+      addEventListener('mousemove', e => { hf.style.left = e.clientX + 'px'; hf.style.top = e.clientY + 'px'; });
+    }
+    // cost calculator — TODO: replace RATES with the client's real price list (₹)
+    const calc = $('#calc');
+    if (calc) {
+      const RATES = { // per unit, [essential, premium, luxe]
+        kitchen: { unit: 'running ft', min: 6, max: 30, def: 12, r: [14000, 21000, 32000], label: 'Modular kitchen' },
+        wardrobe: { unit: 'sq ft', min: 20, max: 160, def: 50, r: [1200, 1800, 2800], label: 'Wardrobe' },
+        home: { unit: 'BHK', min: 1, max: 5, def: 2, r: [350000, 550000, 850000], label: 'Full home interior' }
+      };
+      const rg = $('#c-range'), out = $('#c-out'), tiers = ['Essential', 'Premium', 'Luxe'];
+      const fmt = n => n >= 1e5 ? '₹ ' + (n / 1e5).toFixed(1).replace(/\.0$/, '') + ' L' : '₹ ' + Math.round(n / 1000) + 'K';
+      const cur = () => calc.querySelector('[name=ctype]:checked').value;
+      let est = '';
+      const upd = (reset) => {
+        const t = RATES[cur()], tier = +calc.querySelector('[name=ctier]:checked').value;
+        if (reset) { rg.min = t.min; rg.max = t.max; rg.value = t.def; $('#c-img').src = window.CALC_IMG[cur()]; }
+        const v = +rg.value, base = v * t.r[tier];
+        $('#c-size').textContent = v; $('#c-unit').textContent = t.unit;
+        est = `${fmt(base * .9)} – ${fmt(base * 1.15)}`; out.textContent = est;
+        $('#c-desc').textContent = `${t.label} · ${v} ${t.unit} · ${tiers[tier]} finish`;
+      };
+      calc.addEventListener('change', e => upd(e.target.name === 'ctype'));
+      rg.addEventListener('input', () => upd(false));
+      $('#c-send').addEventListener('click', () => window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`Hello HAVEN, I used the cost estimator.\n${$('#c-desc').textContent}\nEstimate shown: ${est}\nPlease share an exact quote.`)}`, '_blank', 'noopener'));
+      upd(true);
+    }
+
     // project filters
     $$('.filters button').forEach(b => b.addEventListener('click', () => {
       $$('.filters button').forEach(x => x.classList.toggle('on', x === b));

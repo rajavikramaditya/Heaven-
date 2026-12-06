@@ -33,7 +33,7 @@ V = dict(home=(7578547, 30), home2=(7578552, 30), lounge=(7578554, 30), kitchen=
          workshop=(3147268, 30), lathe=(6789911, 25), luxe=(5744424, 30))
 
 NAV = [("index.html", "Home"), ("collections.html", "Collections"), ("manufacturing.html", "Manufacturing"),
-       ("projects.html", "Projects"), ("about.html", "About"), ("contact.html", "Contact")]
+       ("projects.html", "Projects"), ("about.html", "About"), ("estimate.html", "Estimate"), ("contact.html", "Contact")]
 
 
 def layout(page, title, desc, body, light_top=False):
@@ -55,14 +55,14 @@ def layout(page, title, desc, body, light_top=False):
 <header class="hdr"><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="HAVEN home">{MARK}<span class="wm">HAVEN</span></a>
 <nav class="nav">{nav}</nav>
-<a class="btn magnetic" href="contact.html">Book a visit <i class="arr"></i></a>
+<a class="btn solid magnetic" href="contact.html">Book a visit <i class="arr"></i></a>
 <button class="burger" aria-label="Open menu"><i></i><i></i></button></div></header>
 <div class="mnav"><nav>{mnav}</nav><small>Furniture · Interiors · Living</small></div>
 <main>
 {body}
 </main>
 <footer class="ftr"><div class="wrap">
-<div class="top"><div><span class="label"><i class="shelf"></i>Start a project</span><p class="md" style="color:var(--iv);margin:22px 0 34px;max-width:620px">Let’s make your space feel like home.</p><a href="contact.html" class="btn light magnetic">Book a design visit <i class="arr"></i></a></div>
+<div class="top"><div><span class="label"><i class="shelf"></i>Start a project</span><p class="md" style="color:var(--iv);margin:22px 0 34px;max-width:620px">Let’s make your space feel like home.</p><a href="contact.html" class="btn solid magnetic">Book a design visit <i class="arr"></i></a></div>
 <div><h4>Explore</h4><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul></div>
 <div><h4>Collections</h4><ul><li><a href="collections.html#kitchens">Modular Kitchens</a></li><li><a href="collections.html#wardrobes">Wardrobes</a></li><li><a href="collections.html#living">Living &amp; Bedroom</a></li><li><a href="collections.html#interiors">Interiors</a></li><li><a href="collections.html#custom">Custom Furniture</a></li></ul></div>
 <div><h4>Connect</h4><ul><li><a href="https://www.instagram.com/the_spacepreneur/" target="_blank" rel="noopener">Instagram</a></li><li><a href="contact.html" data-wa>WhatsApp</a></li><li><a href="contact.html">Showroom visit</a></li></ul></div></div>
@@ -70,6 +70,7 @@ def layout(page, title, desc, body, light_top=False):
 <div class="bot"><span>© 2026 HAVEN · All rights reserved</span><span>Designed &amp; developed by <b class="orbit">Orbit Core</b></span></div>
 <p class="credit">Imagery and film: Pexels (placeholder until project photography is shot).</p></div></footer>
 <a class="wa" href="contact.html" data-wa aria-label="Chat on WhatsApp">{WA_ICON}</a>
+<nav class="mbar" aria-label="Quick contact"><a href="#" data-tel>Call</a><a href="contact.html" data-wa>WhatsApp</a><a href="contact.html" class="go">Free visit</a></nav>
 <div class="lb" aria-hidden="true"><button class="x">Close</button><figure><img alt=""><p></p></figure></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -87,9 +88,20 @@ def cta(v="home2"):
     i, f = V[v]
     return f'''<section class="cta"><div class="media" data-speed>{video(i, f)}</div><div class="in wrap">
 <span class="label"><i class="shelf"></i>Complimentary design consultation</span>
-<h2 class="lg split">Your space,<br>made to measure.</h2>
-<a href="contact.html" class="btn light magnetic">Book a design visit <i class="arr"></i></a></div></section>'''
+<h2 class="lg split">Your space,<br>made to <em>measure.</em></h2>
+<a href="contact.html" class="btn solid magnetic">Book a design visit <i class="arr"></i></a></div></section>'''
 
+
+
+# ---------------- NEW COMPONENTS ----------------
+BEFORE_IMG, AFTER_IMG = 8031901, B['bright']
+BA_HOME = f"""<section class="pad wrap"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:50px"><div><span class="label"><i class="shelf"></i>Before / after</span><h2 class="lg split" style="margin-top:24px">From empty shell<br>to <em>finished home.</em></h2></div><p class="lead fade">Drag the handle to see what a HAVEN fit-out does to a bare room.</p></div>
+<div class="ba fade" data-cursor="Drag"><img src="{img(AFTER_IMG, 2000)}" alt="Finished bedroom by HAVEN" draggable="false"><div class="ba-before"><img src="{img(BEFORE_IMG, 2000)}" alt="Empty room before" draggable="false"></div><div class="ba-handle"><span></span></div><span class="ba-tag l">Before</span><span class="ba-tag r">After</span></div></section>"""
+SAGE_TEASER = f"""<section class="sage pad"><div class="wrap feature rev"><div class="ftext"><span class="label"><i class="shelf"></i>Cost calculator</span><h2 class="lg split">What will your<br>space <em>cost?</em></h2><p class="lead fade">Choose a kitchen, wardrobe or full home, pick a size and finish, and see an instant estimate. Then get an exact quote on WhatsApp.</p><a href="estimate.html" class="btn solid magnetic">Calculate my estimate <i class="arr"></i></a></div>
+{pic(K['island'], 'Modular kitchen', 1400)}</div></section>"""
+ig = [K['wood'], W['gallery'], B['walnut'], O['office'], K['dark'], W['shelves']]
+INSTA = f"""<section class="pad wrap" style="padding-top:0"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px"><div><span class="label"><i class="shelf"></i>On Instagram</span><h2 class="md split" style="margin-top:20px">Follow the work.</h2></div><a href="https://www.instagram.com/the_spacepreneur/" target="_blank" rel="noopener" class="link">@the_spacepreneur</a></div>
+<div class="igrid">{''.join(f'<a href="https://www.instagram.com/the_spacepreneur/" target="_blank" rel="noopener" class="rimg" data-cursor="Follow"><img src="{img(p, 600)}" alt="HAVEN project" loading="lazy"></a>' for p in ig)}</div></section>"""
 
 # ---------------- HOME ----------------
 collections = [
@@ -105,28 +117,30 @@ hcards = ''.join(f'''<a class="hcard" href="collections.html#{a}"><div class="ri
 home = f'''
 <section class="hero"><div class="media" data-hero-media>{video(*V['home'], poster=L['living'])}</div>
 <div class="in wrap"><span class="label fade"><i class="shelf"></i>Furniture · Interiors · Living</span>
-<h1 class="xl split">Designed for<br>better living.</h1>
+<h1 class="xl split">Designed for<br>better <span class="rot" data-words="living.|kitchens.|wardrobes.|homes."><span>living.</span></span></h1>
 <div class="row"><p class="fade">Modular kitchens, wardrobes and complete interiors — designed with the discipline of an architectural studio and built in our own factory.</p>
-<div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap"><a href="collections.html" class="btn light magnetic">Explore collections <i class="arr"></i></a><span class="scroll-cue"><i></i>Scroll</span></div></div></div></section>
+<div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap"><a href="collections.html" class="btn solid magnetic">Explore collections <i class="arr"></i></a><span class="scroll-cue"><i></i>Scroll</span></div></div></div></section>
 
 <section class="pad wrap"><span class="label"><i class="shelf"></i>The HAVEN idea</span>
 <p class="statement words" style="margin-top:36px">A better-designed space creates a better everyday life. We design and manufacture furniture, storage and interiors around the way you live — <em>considered</em> for proportion, function and the feeling of arriving home.</p>
 <div style="margin-top:50px"><a href="about.html" class="link">Our story</a></div></section>
 
 <section class="hz dark pad" data-hz><div class="track">
-<div class="intro"><div><span class="label"><i class="shelf"></i>Collections</span><h2 class="lg split" style="margin-top:24px">Five ways<br>to live better.</h2></div>
+<div class="intro"><div><span class="label"><i class="shelf"></i>Collections</span><h2 class="lg split" style="margin-top:24px">Five ways<br>to live <em>better.</em></h2></div>
 <p class="lead">From a single wardrobe to a complete home — one brand, one standard, from drawing board to doorstep.</p></div>
 {hcards}</div><div class="progress"><i></i></div></section>
 
 <section class="pad wrap"><div class="feature">
 <div style="position:relative"><div class="rimg" data-cursor="Play" style="aspect-ratio:4/5">{video(*V['cnc'])}</div>
 <div class="floating rimg"><img src="{img(W['shelves'], 800)}" alt="Finished wardrobe interior" loading="lazy"></div></div>
-<div class="ftext"><span class="label"><i class="shelf"></i>Our own factory</span><h2 class="lg split">Made by us.<br>Not sourced.</h2>
+<div class="ftext"><span class="label"><i class="shelf"></i>Our own factory</span><h2 class="lg split">Made by us.<br>Not <em>sourced.</em></h2>
 <p class="lead fade">Every panel is cut, edged, drilled and assembled in our own manufacturing facility — so quality, timelines and price stay in our hands, not a supplier’s.</p>
 <ul class="ticks fade"><li><span>CNC panel processing</span><span>Precision</span></li><li><span>Edge-banding &amp; finishing</span><span>Durability</span></li><li><span>Hardware &amp; assembly</span><span>Soft-close</span></li><li><span>Quality check before dispatch</span><span>Every unit</span></li></ul>
-<a href="manufacturing.html" class="btn magnetic">Inside the factory <i class="arr"></i></a></div></div></section>
+<a href="manufacturing.html" class="btn solid magnetic">Inside the factory <i class="arr"></i></a></div></div></section>
 
-<section class="dark pad"><div class="wrap"><span class="label"><i class="shelf"></i>In numbers</span>
+{BA_HOME}
+{SAGE_TEASER}
+<section class="wal pad"><div class="wrap"><span class="label"><i class="shelf"></i>In numbers</span>
 <h2 class="md split" style="margin:24px 0 60px;max-width:900px">Years of experience, hundreds of homes, one factory floor.</h2>
 <div class="stats"><div class="stat"><b data-count="150" data-suffix="+">0</b><span>Projects delivered</span></div><div class="stat"><b data-count="10" data-suffix="+">0</b><span>Years of experience</span></div><div class="stat"><b data-count="25" data-suffix="K">0</b><span>Sq ft factory</span></div><div class="stat"><b data-count="5" data-suffix=" yr">0</b><span>Structural warranty</span></div></div></div></section>
 
@@ -137,10 +151,17 @@ home = f'''
 <a href="projects.html" class="proj p-c">{pic(W['gallery'], 'Walk-in wardrobe', 1000, cursor='Open')}<div class="cap"><h3>Gallery walk-in</h3><small>Wardrobe</small></div></a>
 <a href="projects.html" class="proj p-d">{pic(O['office'], 'Office interior', 1600, cursor='Open')}<div class="cap"><h3>Corporate studio fit-out</h3><small>Commercial</small></div></a></div></section>
 
+{INSTA}
 <div class="marquee"><div class="track"><span>Designed for better living <b></b> <span class="o">Furniture</span> <b></b> Interiors <b></b> <span class="o">Living</span> <b></b></span><span>Designed for better living <b></b> <span class="o">Furniture</span> <b></b> Interiors <b></b> <span class="o">Living</span> <b></b></span></div></div>
 {cta()}'''
 
 # ---------------- COLLECTIONS ----------------
+HLIST = f"""<section class="wrap hl-wrap"><span class="label"><i class="shelf"></i>Browse by category</span><div class="hlist">{''.join(f'<a href="#{a}" data-img="{img(p, 900)}"><span class="i">{n}</span><span class="t">{t}</span><i class="arr"></i></a>' for n, t, d, p, a in collections)}</div></section><div class="hfloat" aria-hidden="true"><img alt=""></div>"""
+fins = [("oak", "Natural Oak", "#C9A97E", W['shelves']), ("walnut", "Walnut &amp; Grey", "#98765B", W['walk']), ("charcoal", "Charcoal", "#292B28", W['dark']), ("white", "Ivory White", "#F2EEE6", 6782348)]
+FINISH = f"""<section class="pad wrap"><div class="feature"><div class="fsw">{''.join(f'<img src="{img(p, 1400)}" alt="{n} wardrobe" data-f="{k}" class="{"on" if i == 0 else ""}" loading="lazy">' for i, (k, n, c, p) in enumerate(fins))}</div>
+<div class="ftext"><span class="label"><i class="shelf"></i>Choose your finish</span><h2 class="lg split">See it in<br><em>your</em> finish.</h2><p class="lead fade">Tap a finish to preview a HAVEN wardrobe. Every finish is available across kitchens, wardrobes and panelling.</p>
+<div class="fchips fade">{''.join(f'<button type="button" data-f="{k}" class="{"on" if i == 0 else ""}"><i style="background:{c}"></i>{n}</button>' for i, (k, n, c, p) in enumerate(fins))}</div><a href="contact.html" class="btn solid magnetic">Enquire about finishes <i class="arr"></i></a></div></div></section>"""
+
 cat_rows = [
     ("kitchens", "01", "Modular Kitchens", "Kitchens that work as hard as you do. Made-to-measure carcasses, soft-close fittings and finishes chosen for warmth and wear.", ["L-shape", "U-shape", "Island", "Parallel", "Tall units"], K['wood']),
     ("wardrobes", "02", "Wardrobes & Storage", "Order is calm. Hinged, sliding and walk-in systems with internal drawers, lighting and adjustable shelving.", ["Sliding", "Hinged", "Walk-in", "Loft units", "Lighting"], W['walk']),
@@ -150,14 +171,16 @@ cat_rows = [
 ]
 rows = ''.join(f'''<div class="crow" id="{a}">{pic(p, t, 1400, cursor='View')}
 <div><span class="idx">{n} / 05</span><h2 class="md split">{t}</h2><p class="lead fade">{d}</p>
-<div class="chips fade">{''.join(f'<span>{c}</span>' for c in chips)}</div><a href="contact.html" class="btn magnetic">Enquire <i class="arr"></i></a></div></div>''' for a, n, t, d, chips, p in cat_rows)
+<div class="chips fade">{''.join(f'<span>{c}</span>' for c in chips)}</div><a href="contact.html" class="btn solid magnetic">Enquire <i class="arr"></i></a></div></div>''' for a, n, t, d, chips, p in cat_rows)
 mats = [("#C9A97E", "Natural Oak"), ("#98765B", "Muted Walnut"), ("#292B28", "Charcoal"), ("#7A806F", "Sage"),
         ("#DCD2C0", "Linen"), ("#B8AB97", "Stone"), ("#6F543E", "Dark Walnut"), ("#F2EEE6", "Ivory")]
 mat_html = ''.join(f'<div class="mat{" plain" if c in ("#292B28", "#7A806F", "#F2EEE6") else ""}{" lt" if c in ("#C9A97E", "#DCD2C0", "#B8AB97", "#F2EEE6") else ""}" style="background:{c}{";outline:1px solid var(--line)" if c == "#F2EEE6" else ""}"><span>{n}</span></div>' for c, n in mats)
 coll = page_hero("Collections", "Collections.", "Kitchens, wardrobes, living and complete interiors — each made to measure in our own factory.", '<a href="#kitchens" class="link">Start with kitchens</a>') + f'''
+{HLIST}
 <div class="wide-media" data-cursor="Play">{video(*V['kitchen'])}</div>
 <section class="wrap" style="padding-top:clamp(40px,6vw,90px)">{rows}</section>
-<section class="pad dark"><div class="wrap"><div class="feature"><div class="ftext"><span class="label"><i class="shelf"></i>Material library</span><h2 class="lg split">Honest materials,<br>warm finishes.</h2><p class="lead fade">Oak, walnut, linen and stone. Visit the studio to see and touch every finish before you decide.</p><a href="contact.html" class="btn light magnetic">Visit the studio <i class="arr"></i></a></div><div class="mats">{mat_html}</div></div></div></section>
+{FINISH}
+<section class="pad dark"><div class="wrap"><div class="feature"><div class="ftext"><span class="label"><i class="shelf"></i>Material library</span><h2 class="lg split">Honest materials,<br>warm finishes.</h2><p class="lead fade">Oak, walnut, linen and stone. Visit the studio to see and touch every finish before you decide.</p><a href="contact.html" class="btn solid magnetic">Visit the studio <i class="arr"></i></a></div><div class="mats">{mat_html}</div></div></div></section>
 {cta("lounge")}'''
 
 # ---------------- MANUFACTURING ----------------
@@ -174,7 +197,7 @@ manu = f'''
 <div class="row"><p class="fade">One factory, one standard. Modern machines for every stage of production — cutting, edging, drilling, finishing and assembly.</p><span class="scroll-cue"><i></i>Scroll</span></div></div></section>
 <section class="pad wrap"><span class="label"><i class="shelf"></i>Why our own factory</span>
 <p class="statement words" style="margin-top:36px">When the same team designs, manufactures and installs, nothing gets lost in between. That is how we keep <em>quality</em>, timelines and honest pricing under one roof.</p></section>
-<section class="dark pad"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:60px"><div><span class="label"><i class="shelf"></i>The process</span><h2 class="lg split" style="margin-top:24px">Five steps.<br>No shortcuts.</h2></div><p class="lead fade">Every HAVEN piece follows the same path from first sketch to final fitting.</p></div>
+<section class="dark pad"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:60px"><div><span class="label"><i class="shelf"></i>The process</span><h2 class="lg split" style="margin-top:24px">Five steps.<br>No <em>shortcuts.</em></h2></div><p class="lead fade">Every HAVEN piece follows the same path from first sketch to final fitting.</p></div>
 <div class="stack">{scards}</div></div></section>
 <section class="pad wrap"><span class="label"><i class="shelf"></i>Capabilities</span><h2 class="lg split" style="margin:24px 0 60px">Machines for<br>every stage.</h2>
 <div class="caps">
@@ -215,7 +238,7 @@ about = page_hero("About", "Premium,<br>never distant.", "HAVEN designs and make
 <div class="principles">{''.join(f'<div class="fade"><b>{n}</b><h3>{t}</h3><p>{d}</p></div>' for n, t, d in principles)}</div></div></section>
 <section class="pad wrap"><div class="feature rev"><div class="ftext"><span class="label"><i class="shelf"></i>Who we design for</span><h2 class="lg split">Homes, studios<br>and businesses.</h2>
 <ul class="ticks fade"><li><span>Homeowners building a first considered home</span><span>Residential</span></li><li><span>Developers &amp; commercial clients needing reliable fit-outs</span><span>Commercial</span></li><li><span>Architects &amp; designers specifying modular systems</span><span>Trade</span></li><li><span>Online shoppers furnishing with confidence</span><span>Retail</span></li></ul>
-<a href="projects.html" class="btn magnetic">See our work <i class="arr"></i></a></div>
+<a href="projects.html" class="btn solid magnetic">See our work <i class="arr"></i></a></div>
 {pic(B['bright'], 'Bright bedroom interior', 1400)}</div></section>
 {cta()}'''
 
@@ -237,12 +260,27 @@ contact = page_hero("Contact", "Let’s design<br>your space.", "Tell us about y
 <details><summary>Do you work with architects and builders?<i></i></summary><p>Yes — we work directly from your drawings and manufacture to specification for residential and commercial projects.</p></details>
 <details><summary>What warranty do you offer?<i></i></summary><p>Every HAVEN piece carries a structural warranty and after-sales support. Details are shared with your quote.</p></details></div></div></div></section>'''
 
+
+# ---------------- ESTIMATE ----------------
+estimate = page_hero("Estimate", "What will it<br><em>cost?</em>", "An instant, indicative estimate for your kitchen, wardrobe or full home. Final price is confirmed after a free site measurement.") + f"""
+<section class="wrap" style="padding-bottom:clamp(90px,10vw,160px)"><div class="calc" id="calc">
+<div class="calc-in">
+<p class="label">1 · What are you planning?</p><div class="opts" data-g="type"><label><input type="radio" name="ctype" value="kitchen" checked><span>Modular Kitchen</span></label><label><input type="radio" name="ctype" value="wardrobe"><span>Wardrobe</span></label><label><input type="radio" name="ctype" value="home"><span>Full Home Interior</span></label></div>
+<p class="label" style="margin-top:44px">2 · Size · <b id="c-size">12</b> <span id="c-unit">running ft</span></p><input type="range" id="c-range" min="6" max="30" step="1" value="12" class="range">
+<p class="label" style="margin-top:44px">3 · Finish level</p><div class="opts"><label><input type="radio" name="ctier" value="0"><span>Essential · laminate</span></label><label><input type="radio" name="ctier" value="1" checked><span>Premium · acrylic / veneer</span></label><label><input type="radio" name="ctier" value="2"><span>Luxe · PU / solid wood</span></label></div>
+<p class="note" style="margin-top:40px;font-size:13px;color:#7b7e77">Indicative only — includes standard hardware and installation. Appliances, civil and electrical work are quoted separately.</p></div>
+<div class="calc-out"><div class="calc-img"><img id="c-img" src="{img(K['island'], 1200)}" alt=""></div><div class="calc-res"><span class="label">Your estimate</span><p class="calc-num" id="c-out">₹ 0</p><p class="calc-sub" id="c-desc"></p><button class="btn solid magnetic" id="c-send" type="button">Get exact quote on WhatsApp <i class="arr"></i></button></div></div>
+</div></section>
+<script>window.CALC_IMG={{kitchen:"{img(K['island'], 1200)}",wardrobe:"{img(W['walk'], 1200)}",home:"{img(L['living'], 1200)}"}};</script>
+{cta("lounge")}"""
+
 PAGES = [
     ("index.html", "HAVEN — Designed for better living | Modular Kitchens, Wardrobes & Interiors", "HAVEN designs and manufactures modular kitchens, wardrobes, furniture and interiors in its own factory. Book a complimentary design consultation.", home, False),
     ("collections.html", "Collections — HAVEN", "Modular kitchens, wardrobes, living and bedroom furniture, interiors and custom furniture by HAVEN.", coll, True),
     ("manufacturing.html", "Manufacturing — HAVEN", "Inside the HAVEN factory: CNC processing, edge-banding, finishing, quality control and installation.", manu, False),
     ("projects.html", "Projects — HAVEN", "Selected residential, commercial and custom projects designed and built by HAVEN.", proj, True),
     ("about.html", "About — HAVEN", "HAVEN — premium without being distant. Founded by Akash Singh Jadhaun.", about, True),
+    ("estimate.html", "Cost Estimate — HAVEN", "Instant indicative cost estimate for a modular kitchen, wardrobe or full home interior by HAVEN.", estimate, True),
     ("contact.html", "Contact — HAVEN", "Book a complimentary design consultation with HAVEN.", contact, True),
 ]
 for fn, t, d, b, lt in PAGES:
