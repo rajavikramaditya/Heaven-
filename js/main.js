@@ -11,7 +11,7 @@
   const form = $('#enq');
   if (form) form.addEventListener('submit', e => {
     e.preventDefault(); const f = new FormData(form);
-    const m = `Hello HEAVEN, I'm ${f.get('name')} (${f.get('phone')}).\nInterested in: ${f.get('type')}\nCity: ${f.get('city') || '-'} · Budget: ${f.get('budget') || '-'}\n${f.get('msg') || ''}`;
+    const m = `Hello HAVEN, I'm ${f.get('name')} (${f.get('phone')}).\nInterested in: ${f.get('type')}\nCity: ${f.get('city') || '-'} · Budget: ${f.get('budget') || '-'}\n${f.get('msg') || ''}`;
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`, '_blank', 'noopener');
   });
 
@@ -63,13 +63,13 @@
 
   // preloader / page transition in
   const bars = $$('.pt i');
-  const fromNav = ss.get('heaven-nav') === '1'; ss.set('heaven-nav', '0');
+  const fromNav = ss.get('haven-nav') === '1'; ss.set('haven-nav', '0');
   if (fromNav) {
     loader.remove(); body.classList.remove('loading');
     gsap.set(bars, { scaleY: 1, transformOrigin: 'top' });
     gsap.to(bars, { scaleY: 0, duration: .8, ease: 'expo.inOut', stagger: .06, onComplete: intro });
   } else {
-    const first = ss.get('heaven-seen') !== '1'; ss.set('heaven-seen', '1');
+    const first = ss.get('haven-seen') !== '1'; ss.set('haven-seen', '1');
     const n = { v: 0 }, cnt = $('.count', loader);
     const tl = gsap.timeline();
     tl.from($('.mk svg', loader), { yPercent: 110, duration: .9, ease: 'expo.out' })
@@ -87,7 +87,7 @@
     a.addEventListener('click', e => {
       const url = new URL(h, location.href);
       if (url.pathname === location.pathname) { if (url.hash && lenis) { e.preventDefault(); lenis.scrollTo(url.hash, { offset: -90 }); } return; }
-      e.preventDefault(); ss.set('heaven-nav', '1');
+      e.preventDefault(); ss.set('haven-nav', '1');
       gsap.set(bars, { transformOrigin: 'bottom' });
       gsap.to(bars, { scaleY: 1, duration: .7, ease: 'expo.inOut', stagger: .06, onComplete: () => location.href = url.href });
     });

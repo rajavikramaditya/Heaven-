@@ -1,4 +1,4 @@
-"""Static site generator for HEAVEN. Run: python3 build.py  -> writes *.html at repo root.
+"""Static site generator for HAVEN. Run: python3 build.py  -> writes *.html at repo root.
 Photos and videos are served from the Pexels CDN (free licence; replace with the client's own photography later)."""
 
 MARK = '<svg viewBox="0 0 100 120" aria-hidden="true"><path fill="currentColor" d="M0 0h22v120H0zM78 0h22v120H78zM22 47h46v20H22z"/></svg>'
@@ -53,7 +53,7 @@ def layout(page, title, desc, body, light_top=False):
 <div class="pt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="cursor" aria-hidden="true"><div class="dot"></div></div><div class="cursor-ring" aria-hidden="true">View</div>
 <header class="hdr"><div class="wrap bar">
-<a href="index.html" class="logo" aria-label="HEAVEN home">{MARK}<span class="wm">HEAVEN</span></a>
+<a href="index.html" class="logo" aria-label="HAVEN home">{MARK}<span class="wm">HAVEN</span></a>
 <nav class="nav">{nav}</nav>
 <a class="btn magnetic" href="contact.html">Book a visit <i class="arr"></i></a>
 <button class="burger" aria-label="Open menu"><i></i><i></i></button></div></header>
@@ -66,8 +66,8 @@ def layout(page, title, desc, body, light_top=False):
 <div><h4>Explore</h4><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul></div>
 <div><h4>Collections</h4><ul><li><a href="collections.html#kitchens">Modular Kitchens</a></li><li><a href="collections.html#wardrobes">Wardrobes</a></li><li><a href="collections.html#living">Living &amp; Bedroom</a></li><li><a href="collections.html#interiors">Interiors</a></li><li><a href="collections.html#custom">Custom Furniture</a></li></ul></div>
 <div><h4>Connect</h4><ul><li><a href="https://www.instagram.com/the_spacepreneur/" target="_blank" rel="noopener">Instagram</a></li><li><a href="contact.html" data-wa>WhatsApp</a></li><li><a href="contact.html">Showroom visit</a></li></ul></div></div>
-<div class="big">HEAVEN</div>
-<div class="bot"><span>© 2026 HEAVEN · All rights reserved</span><span>Designed for better living.</span></div>
+<div class="big">HAVEN</div>
+<div class="bot"><span>© 2026 HAVEN · All rights reserved</span><span>Designed for better living.</span></div>
 <p class="credit">Imagery and film: Pexels (placeholder until project photography is shot).</p></div></footer>
 <a class="wa" href="contact.html" data-wa aria-label="Chat on WhatsApp">{WA_ICON}</a>
 <div class="lb" aria-hidden="true"><button class="x">Close</button><figure><img alt=""><p></p></figure></div>
@@ -109,7 +109,7 @@ home = f'''
 <div class="row"><p class="fade">Modular kitchens, wardrobes and complete interiors — designed with the discipline of an architectural studio and built in our own factory.</p>
 <div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap"><a href="collections.html" class="btn light magnetic">Explore collections <i class="arr"></i></a><span class="scroll-cue"><i></i>Scroll</span></div></div></div></section>
 
-<section class="pad wrap"><span class="label"><i class="shelf"></i>The HEAVEN idea</span>
+<section class="pad wrap"><span class="label"><i class="shelf"></i>The HAVEN idea</span>
 <p class="statement words" style="margin-top:36px">A better-designed space creates a better everyday life. We design and manufacture furniture, storage and interiors around the way you live — <em>considered</em> for proportion, function and the feeling of arriving home.</p>
 <div style="margin-top:50px"><a href="about.html" class="link">Our story</a></div></section>
 
@@ -174,7 +174,7 @@ manu = f'''
 <div class="row"><p class="fade">One factory, one standard. Modern machines for every stage of production — cutting, edging, drilling, finishing and assembly.</p><span class="scroll-cue"><i></i>Scroll</span></div></div></section>
 <section class="pad wrap"><span class="label"><i class="shelf"></i>Why our own factory</span>
 <p class="statement words" style="margin-top:36px">When the same team designs, manufactures and installs, nothing gets lost in between. That is how we keep <em>quality</em>, timelines and honest pricing under one roof.</p></section>
-<section class="dark pad"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:60px"><div><span class="label"><i class="shelf"></i>The process</span><h2 class="lg split" style="margin-top:24px">Five steps.<br>No shortcuts.</h2></div><p class="lead fade">Every HEAVEN piece follows the same path from first sketch to final fitting.</p></div>
+<section class="dark pad"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:60px"><div><span class="label"><i class="shelf"></i>The process</span><h2 class="lg split" style="margin-top:24px">Five steps.<br>No shortcuts.</h2></div><p class="lead fade">Every HAVEN piece follows the same path from first sketch to final fitting.</p></div>
 <div class="stack">{scards}</div></div></section>
 <section class="pad wrap"><span class="label"><i class="shelf"></i>Capabilities</span><h2 class="lg split" style="margin:24px 0 60px">Machines for<br>every stage.</h2>
 <div class="caps">
@@ -195,7 +195,7 @@ plist = [("res", "Residence kitchen", "Kitchen", K['dark']), ("res", "Walnut mas
          ("res", "Island kitchen", "Kitchen", K['island']), ("res", "Light living room", "Living", L['living']),
          ("res", "Hotel-style suite", "Bedroom", B['suite']), ("res", "Charcoal wardrobe", "Wardrobe", W['dark'])]
 pm = ''.join(f'''<a class="proj" data-t="{t}" data-lb="{img(p, 2000)}" data-title="{n}" href="#">{pic(p, n, 900, cursor='Open')}<div class="cap"><h3>{n}</h3><small>{c}</small></div></a>''' for t, n, c, p in plist)
-proj = page_hero("Projects", "Selected<br>work.", "Homes, offices and one-off pieces — designed, made and installed by HEAVEN.",
+proj = page_hero("Projects", "Selected<br>work.", "Homes, offices and one-off pieces — designed, made and installed by HAVEN.",
                  '<div class="filters"><button class="on" data-f="all">All</button><button data-f="res">Residential</button><button data-f="com">Commercial</button><button data-f="cus">Custom</button></div>') + f'''
 <section class="wrap" style="padding-bottom:clamp(90px,10vw,160px)"><div class="pmas">{pm}</div></section>{cta("lounge")}'''
 
@@ -203,13 +203,13 @@ proj = page_hero("Projects", "Selected<br>work.", "Homes, offices and one-off pi
 principles = [("01", "Structure first", "The frame leads."), ("02", "Warmth from materials", "Oak, walnut, linen, stone."),
               ("03", "Quiet confidence", "Space is part of the design."), ("04", "Function you can feel", "Beauty that works."),
               ("05", "Built to scale", "From a label to a showroom.")]
-about = page_hero("About", "Premium,<br>never distant.", "HEAVEN designs and makes furniture, storage and interiors around the way people live.") + f'''
+about = page_hero("About", "Premium,<br>never distant.", "HAVEN designs and makes furniture, storage and interiors around the way people live.") + f'''
 <div class="wide-media" data-cursor="View"><img src="{img(L['living'], 2000)}" alt="Living room interior" data-parallax></div>
-<section class="pad wrap"><span class="label"><i class="shelf"></i>The name</span>
-<p class="statement words" style="margin-top:36px">“Heaven” is read emotionally and architecturally, never literally. It is the feeling of entering a beautifully designed home — <em>calm</em>, balanced, and quietly confident.</p></section>
+<section class="pad wrap"><span class="label"><i class="shelf"></i>The name · Haven</span>
+<p class="statement words" style="margin-top:36px">A haven is a place of shelter, calm and belonging — the one place you can truly be at ease. That is what every home we design should feel like: <em>safe</em>, balanced, and quietly confident.</p></section>
 <section class="pad wrap" style="padding-top:0"><div class="founder">
 <div class="card fade"><span class="label" style="color:var(--wal-l)">Founder</span>{MARK}<div><p class="sm">Akash Singh Jadhaun</p><span class="label" style="color:var(--wal-l)">Founder &amp; Director</span></div></div>
-<div><span class="label"><i class="shelf"></i>From the founder</span><p class="quote split-soft" style="margin:30px 0 40px">We started HEAVEN to make well-designed homes feel within reach — designed with the discipline of an architect, built in our own factory, and priced to feel approachable.</p>
+<div><span class="label"><i class="shelf"></i>From the founder</span><p class="quote split-soft" style="margin:30px 0 40px">We started HAVEN to make well-designed homes feel within reach — designed with the discipline of an architect, built in our own factory, and priced to feel approachable.</p>
 <ul class="ticks fade"><li><span>Modular furniture, wardrobes, kitchens and cabinetry</span><span>01</span></li><li><span>Custom and made-to-order furniture</span><span>02</span></li><li><span>Residential and commercial interiors</span><span>03</span></li><li><span>Online home-living store, growing into accessories</span><span>04</span></li></ul></div></div></section>
 <section class="dark pad"><div class="wrap"><span class="label"><i class="shelf"></i>Design principles</span><h2 class="lg split" style="margin:24px 0 70px">How we<br>show up.</h2>
 <div class="principles">{''.join(f'<div class="fade"><b>{n}</b><h3>{t}</h3><p>{d}</p></div>' for n, t, d in principles)}</div></div></section>
@@ -224,7 +224,7 @@ opts = ["Modular Kitchen", "Wardrobes", "Living & Bedroom", "Full Home Interior"
 contact = page_hero("Contact", "Let’s design<br>your space.", "Tell us about your project. Our design team will call you to schedule a complimentary consultation.") + f'''
 <section class="wrap" style="padding-bottom:clamp(90px,10vw,160px)"><div class="cgrid">
 <div>{pic(K['light'], 'Kitchen interior', 1200, extra='style="aspect-ratio:4/5"')}
-<div class="cinfo"><div><b>Founder</b>Akash Singh Jadhaun</div><div><b>Showroom &amp; factory</b>[Address to be confirmed]</div><div><b>Phone / WhatsApp</b><a href="#" data-wa>+91 XXXXX XXXXX</a></div><div><b>Email</b>hello@heaven.example</div><div><b>Instagram</b><a href="https://www.instagram.com/the_spacepreneur/" target="_blank" rel="noopener">@the_spacepreneur</a></div></div></div>
+<div class="cinfo"><div><b>Founder</b>Akash Singh Jadhaun</div><div><b>Showroom &amp; factory</b>[Address to be confirmed]</div><div><b>Phone / WhatsApp</b><a href="#" data-wa>+91 XXXXX XXXXX</a></div><div><b>Email</b>hello@haven.example</div><div><b>Instagram</b><a href="https://www.instagram.com/the_spacepreneur/" target="_blank" rel="noopener">@the_spacepreneur</a></div></div></div>
 <div><form class="enq" id="enq"><span class="label"><i class="shelf"></i>Enquiry</span>
 <p class="label" style="margin-top:34px;color:#7b7e77">I’m interested in</p><div class="opts">{''.join(f'<label><input type="radio" name="type" value="{o}" {"checked" if i == 0 else ""}><span>{o}</span></label>' for i, o in enumerate(opts))}</div>
 <div class="two"><div class="fld"><input id="f-name" name="name" placeholder=" " required><label for="f-name">Your name</label></div><div class="fld"><input id="f-phone" name="phone" type="tel" placeholder=" " required><label for="f-phone">Phone number</label></div></div>
@@ -235,15 +235,15 @@ contact = page_hero("Contact", "Let’s design<br>your space.", "Tell us about y
 <details><summary>Is the design consultation really free?<i></i></summary><p>Yes. We visit or meet you at the studio, understand your space and share a layout and estimate before you commit.</p></details>
 <details><summary>How long does a modular kitchen take?<i></i></summary><p>Timelines depend on size and finish. We share a production and installation schedule with every quote.</p></details>
 <details><summary>Do you work with architects and builders?<i></i></summary><p>Yes — we work directly from your drawings and manufacture to specification for residential and commercial projects.</p></details>
-<details><summary>What warranty do you offer?<i></i></summary><p>Every HEAVEN piece carries a structural warranty and after-sales support. Details are shared with your quote.</p></details></div></div></div></section>'''
+<details><summary>What warranty do you offer?<i></i></summary><p>Every HAVEN piece carries a structural warranty and after-sales support. Details are shared with your quote.</p></details></div></div></div></section>'''
 
 PAGES = [
-    ("index.html", "HEAVEN — Designed for better living | Modular Kitchens, Wardrobes & Interiors", "HEAVEN designs and manufactures modular kitchens, wardrobes, furniture and interiors in its own factory. Book a complimentary design consultation.", home, False),
-    ("collections.html", "Collections — HEAVEN", "Modular kitchens, wardrobes, living and bedroom furniture, interiors and custom furniture by HEAVEN.", coll, True),
-    ("manufacturing.html", "Manufacturing — HEAVEN", "Inside the HEAVEN factory: CNC processing, edge-banding, finishing, quality control and installation.", manu, False),
-    ("projects.html", "Projects — HEAVEN", "Selected residential, commercial and custom projects designed and built by HEAVEN.", proj, True),
-    ("about.html", "About — HEAVEN", "HEAVEN — premium without being distant. Founded by Akash Singh Jadhaun.", about, True),
-    ("contact.html", "Contact — HEAVEN", "Book a complimentary design consultation with HEAVEN.", contact, True),
+    ("index.html", "HAVEN — Designed for better living | Modular Kitchens, Wardrobes & Interiors", "HAVEN designs and manufactures modular kitchens, wardrobes, furniture and interiors in its own factory. Book a complimentary design consultation.", home, False),
+    ("collections.html", "Collections — HAVEN", "Modular kitchens, wardrobes, living and bedroom furniture, interiors and custom furniture by HAVEN.", coll, True),
+    ("manufacturing.html", "Manufacturing — HAVEN", "Inside the HAVEN factory: CNC processing, edge-banding, finishing, quality control and installation.", manu, False),
+    ("projects.html", "Projects — HAVEN", "Selected residential, commercial and custom projects designed and built by HAVEN.", proj, True),
+    ("about.html", "About — HAVEN", "HAVEN — premium without being distant. Founded by Akash Singh Jadhaun.", about, True),
+    ("contact.html", "Contact — HAVEN", "Book a complimentary design consultation with HAVEN.", contact, True),
 ]
 for fn, t, d, b, lt in PAGES:
     open(fn, "w").write(layout(fn, t, d, b, lt))
