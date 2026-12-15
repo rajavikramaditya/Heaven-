@@ -1,5 +1,5 @@
 (() => {
-  const WA = '91XXXXXXXXXX'; // TODO: client WhatsApp number (country code + number, digits only)
+  const WA = '918360563923'; // client WhatsApp number (country code + number, digits only)
   const TEL = '+91XXXXXXXXXX'; // TODO: client phone number
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const body = document.body, loader = $('.loader');
